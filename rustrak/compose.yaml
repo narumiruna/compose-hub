@@ -7,8 +7,18 @@ services:
       - rustrak_data:/data
     environment:
       PORT: "8086"
-      SESSION_SECRET_KEY: ${SESSION_SECRET_KEY:?Set SESSION_SECRET_KEY in .env}
-      CREATE_SUPERUSER:
+      PUBLIC_URL: "${PUBLIC_URL:-}"
+      SESSION_SECRET_KEY: "${SESSION_SECRET_KEY:?Set SESSION_SECRET_KEY in .env}"
+      CREATE_SUPERUSER: "${CREATE_SUPERUSER:-}"
+
+      # Optional Pocket ID SSO
+      OIDC_ISSUER_URL: "${OIDC_ISSUER_URL:-}"
+      OIDC_CLIENT_ID: "${OIDC_CLIENT_ID:-}"
+      OIDC_CLIENT_SECRET: "${OIDC_CLIENT_SECRET:-}"
+      OIDC_REDIRECT_URL: "${OIDC_REDIRECT_URL:-}"
+      OIDC_PROVIDER_NAME: "${OIDC_PROVIDER_NAME:-}"
+      OIDC_AUTO_PROVISION: "${OIDC_AUTO_PROVISION:-}"
+      OIDC_REQUIRE_EMAIL_VERIFIED: "${OIDC_REQUIRE_EMAIL_VERIFIED:-}"
     restart: unless-stopped
 
 volumes:
