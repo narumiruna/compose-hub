@@ -1,0 +1,15 @@
+services:
+  server:
+    image: rustrak/rustrak-server:latest
+    ports:
+      - "8086:8086"
+    volumes:
+      - rustrak_data:/data
+    environment:
+      PORT: "8086"
+      SESSION_SECRET_KEY: ${SESSION_SECRET_KEY:?Set SESSION_SECRET_KEY in .env}
+      CREATE_SUPERUSER:
+    restart: unless-stopped
+
+volumes:
+  rustrak_data:
