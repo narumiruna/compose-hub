@@ -29,3 +29,7 @@ Before assigning or changing a host port in any `compose.yaml`, check both activ
    For a `HOST_PORT:CONTAINER_PORT` mapping, compare the left-hand host port. For a service using `network_mode: host`, inspect its listen-port configuration, such as `LISTEN`.
 
 3. **Choose a port absent from both checks.** `listenr` only reports currently active listeners, so a port assigned to a stopped Compose service may not appear in its output.
+
+## WebDAV Authentication
+
+- If you restore `hacdias/webdav`, set `auth: true` in `webdav/config.yml` because `users` alone still allows unauthenticated reads and writes.
