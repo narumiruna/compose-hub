@@ -1,6 +1,6 @@
 services:
   pocket-id:
-    image: pocketid/pocket-id:v2
+    image: pocketid/pocket-id:v3
     container_name: pocket-id
     restart: unless-stopped
     env_file: .env
